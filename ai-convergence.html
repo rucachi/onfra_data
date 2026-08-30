@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Onfra | 산업 AI·IoT 솔루션</title>
+  <meta name="description" content="Onfra는 센서, AI, 제어 기술을 연결해 산업 현장의 안전성과 효율성을 높이는 AI·IoT·ICT 솔루션 기업입니다." />
+  <meta property="og:title" content="Onfra | 산업 AI·IoT 솔루션" />
+  <meta property="og:description" content="현장의 데이터를 읽고, 이상을 예측하며, 자동으로 대응하는 Onfra의 AI·IoT 솔루션" />
+  <meta property="og:site_name" content="(주)온프라" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ─────────────── Reset & Base ─────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif;
+      color: #1a1a1a;
+      background: #fff;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    /* ─────────────── Design Tokens ─────────────── */
+    :root {
+      --brand: #E00A11;
+      --brand-dark: #b80810;
+      --brand-yellow: #FABE00;
+      --brand-orange: #ED9600;
+      --ink: #1a1a1a;
+      --ink-muted: rgba(0,0,0,0.55);
+      --ink-light: rgba(0,0,0,0.35);
+      --bg: #ffffff;
+      --bg-subtle: #f7f8fa;
+      --bg-dark: #1a1a1a;
+      --line: #e5e5e5;
+      --max-w: 1300px;
+      --px: 20px;
+      --radius: 12px;
+      --shadow-card: 0 8px 30px rgba(0,0,0,0.08);
+      --shadow-card-hover: 0 12px 40px rgba(0,0,0,0.14);
+      --font-display: 'Montserrat', sans-serif;
+      --font-sans: 'Noto Sans KR', sans-serif;
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ─────────────── Utility ─────────────── */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding-left: var(--px);
+      padding-right: var(--px);
+    }
+
+    /* ─────────────── Scroll Animations ─────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s var(--transition), transform 0.8s var(--transition);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ─────────────── Header ─────────────── */
+    .site-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: #fff;
+      border-bottom: 1px solid #ddd;
+      height: 89px;
+    }
+    .header-inner {
+      max-width: 1740px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 89px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo svg { width: 158px; height: auto; }
+    .gnb {
+      display: flex;
+      gap: 48px;
+      align-items: center;
+      height: 100%;
+    }
+    .gnb a {
+      display: inline-flex;
+      align-items: center;
+      height: 100%;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.5px;
+      color: var(--ink);
+      transition: color var(--transition);
+      white-space: nowrap;
+    }
+    .gnb a:hover { color: var(--brand); }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      align-items: center;
+      gap: 36px;
+      padding: 70px 0 28px;
+    }
+    .hero-copy {
+      max-width: 640px;
+    }
+    .sub-hero .category {
+      font-family: var(--font-display);
+      font-size: 14px;
+      letter-spacing: 0.24em;
+      color: rgba(255,255,255,0.8);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .hero-copy h2 {
+      margin-top: 18px;
+      font-size: clamp(2.3rem, 4vw, 4.2rem);
+      line-height: 1.08;
+      font-weight: 700;
+      letter-spacing: -0.05em;
+      color: #fff;
+    }
+    .hero-copy .desc {
+      margin-top: 18px;
+      max-width: 560px;
+      font-size: 1.08rem;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.8);
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+    }
+    .hero-badges span {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.04);
+      color: rgba(255,255,255,0.9);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 30px;
+    }
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+    }
+    .hero-diagram {
+      position: relative;
+      width: min(100%, 620px);
+      aspect-ratio: 1.12;
+      border-radius: 30px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04));
+      border: 1px solid rgba(255,255,255,0.22);
+      box-shadow: 0 26px 60px rgba(0,0,0,0.28);
+      overflow: hidden;
+      padding: 10px;
+      backdrop-filter: blur(10px);
+    }
+    .hero-diagram::before {
+      content: '';
+      position: absolute;
+      inset: 12px;
+      border-radius: 24px;
+      border: 1px solid rgba(255,255,255,0.16);
+      pointer-events: none;
+    }
+    .hero-diagram img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #f8f9fb, #eef4ff);
+    }
+    .hero-diagram svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .hero-float {
+      position: absolute;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(9,12,24,0.72);
+      border: 1px solid rgba(255,255,255,0.16);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.2);
+    }
+    .hero-float.top { top: 18px; right: 18px; }
+    .hero-float.bottom { bottom: 18px; left: 18px; }
+    .hero-float .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 12px rgba(34,197,94,0.9);
+    }
+    .info-visual {
+      margin-top: 32px;
+      background: linear-gradient(135deg, #f7f7fa, #f3f6ff);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 24px;
+    }
+    .info-visual img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      border-radius: 20px;
+      background: #f7f8fb;
+    }
+    .info-visual svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .mini-graph {
+      width: 100%;
+      max-height: 300px;
+      height: auto;
+      display: block;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #fff, #f9fafc);
+      border: 1px solid var(--line);
+      object-fit: contain;
+      object-position: center;
+    }
+
+    @media (max-width: 1024px) {
+      .gnb { display: none; }
+    }
+
+    /* ─────────────── Sub Hero ─────────────── */
+    .sub-hero {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 280px;
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 40%, #16213e 100%);
+      background-size: cover;
+      background-position: center;
+      margin-top: 89px;
+      overflow: hidden;
+    }
+    .sub-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 20% 40%, rgba(224,10,17,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 40% at 80% 60%, rgba(250,190,0,0.08) 0%, transparent 70%);
+    }
+    .sub-hero-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 40px;
+      color: #fff;
+      position: relative;
+      z-index: 1;
+    }
+    /* Floating particles */
+    .sub-hero .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+      animation: float 8s ease-in-out infinite;
+    }
+    .sub-hero .particle:nth-child(1) { width: 120px; height: 120px; top: 20%; left: 10%; animation-delay: 0s; }
+    .sub-hero .particle:nth-child(2) { width: 80px; height: 80px; top: 60%; left: 70%; animation-delay: 2s; }
+    .sub-hero .particle:nth-child(3) { width: 60px; height: 60px; top: 30%; left: 80%; animation-delay: 4s; }
+    .sub-hero .particle:nth-child(4) { width: 100px; height: 100px; top: 70%; left: 30%; animation-delay: 1s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); opacity: 0.4; }
+      50% { transform: translateY(-20px) scale(1.1); opacity: 0.7; }
+    }
+
+    @media (min-width: 768px) {
+      .sub-hero { min-height: 500px; }
+    }
+    @media (max-width: 650px) {
+      .sub-hero {
+        margin-top: 78px;
+      }
+      .hero-content {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        padding-top: 46px;
+      }
+      .hero-copy {
+        max-width: 100%;
+      }
+      .hero-copy h2 {
+        font-size: 2.1rem;
+        line-height: 1.16;
+        letter-spacing: -0.04em;
+      }
+      .hero-copy .desc {
+        font-size: 0.96rem;
+        line-height: 1.7;
+      }
+      .hero-badges {
+        gap: 8px;
+      }
+      .hero-badges span {
+        font-size: 0.72rem;
+        padding: 7px 10px;
+      }
+      .hero-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .cta-btn {
+        justify-content: center;
+        width: 100%;
+        padding: 14px 18px;
+        font-size: 0.96rem;
+      }
+      .hero-diagram {
+        width: 100%;
+        aspect-ratio: 1.08;
+        border-radius: 22px;
+      }
+      .hero-float {
+        font-size: 0.62rem;
+        padding: 8px 10px;
+      }
+      .hero-float.top { top: 12px; right: 12px; }
+      .hero-float.bottom { bottom: 12px; left: 12px; }
+      .sub-hero-title { font-size: 20px; }
+    }
+    @media (min-width: 650px) and (max-width: 1023px) {
+      .sub-hero-title { font-size: 32px; }
+    }
+
+    /* ─────────────── Sub Nav ─────────────── */
+    .sub-nav {
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+      position: sticky;
+      top: 89px;
+      z-index: 50;
+    }
+    .sub-nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 var(--px);
+    }
+    .sub-nav li { flex-shrink: 0; }
+    .sub-nav a {
+      display: block;
+      white-space: nowrap;
+      padding: 16px 20px;
+      font-size: 15px;
+      color: var(--ink-muted);
+      transition: color var(--transition);
+    }
+    .sub-nav a:hover { color: var(--brand); }
+    .sub-nav a.active {
+      font-weight: 700;
+      color: var(--brand);
+    }
+
+    /* ─────────────── Page Header ─────────────── */
+    .page-header {
+      padding: 60px 0;
+    }
+    .page-header .category {
+      font-family: var(--font-display);
+      font-size: 16px;
+      letter-spacing: 0.2em;
+      color: var(--brand);
+    }
+    .page-header h2 {
+      margin-top: 12px;
+      font-size: 52px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+    .page-header h2 span {
+      margin-left: 12px;
+      vertical-align: middle;
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+    .page-header .desc {
+      margin-top: 24px;
+      max-width: 760px;
+      font-size: 19px;
+      line-height: 1.8;
+      color: rgba(0,0,0,0.65);
+    }
+    @media (max-width: 650px) {
+      .page-header { padding: 40px 0; }
+      .page-header .category { font-size: 14px; }
+      .page-header h2 { font-size: 28px; }
+      .page-header h2 span { font-size: 16px; margin-left: 8px; }
+      .page-header .desc { font-size: 15px; }
+    }
+    @media (min-width: 650px) and (max-width: 1023px) {
+      .page-header h2 { font-size: 40px; }
+      .page-header h2 span { font-size: 20px; }
+      .page-header .desc { font-size: 17px; }
+    }
+
+    /* ─────────────── Section Title ─────────────── */
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .section-title .bar {
+      width: 5px;
+      height: 18px;
+      border-radius: 999px;
+      background: var(--brand);
+      flex-shrink: 0;
+    }
+    .section-title h3 {
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    @media (max-width: 650px) {
+      .section-title h3 { font-size: 20px; }
+    }
+    @media (min-width: 650px) and (max-width: 1023px) {
+      .section-title h3 { font-size: 26px; }
+    }
+
+    /* ─────────────── Two Pillars Section ─────────────── */
+    .pillars-section {
+      padding: 0 0 80px;
+    }
+    .pillars-subtitle {
+      text-align: center;
+      font-size: 17px;
+      color: var(--ink-muted);
+      margin-bottom: 48px;
+      line-height: 1.7;
+    }
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+    .pillar-card {
+      position: relative;
+      border-radius: var(--radius);
+      padding: 48px 36px 40px;
+      background: #fff;
+      border: 1px solid var(--line);
+      transition: all var(--transition);
+      overflow: hidden;
+    }
+    .pillar-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+    }
+    .pillar-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-card-hover);
+      border-color: transparent;
+    }
+    .pillar-card.sensor::before {
+      background: linear-gradient(90deg, var(--brand), #ff6b6b);
+    }
+    .pillar-card.vision::before {
+      background: linear-gradient(90deg, #4361ee, #7209b7);
+    }
+    .pillar-card.control::before {
+      background: linear-gradient(90deg, #27ae60, #2ecc71);
+    }
+    .pillar-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      font-size: 36px;
+    }
+    .sensor .pillar-icon {
+      background: linear-gradient(135deg, rgba(224,10,17,0.08), rgba(224,10,17,0.04));
+    }
+    .vision .pillar-icon {
+      background: linear-gradient(135deg, rgba(67,97,238,0.08), rgba(114,9,183,0.04));
+    }
+    .control .pillar-icon {
+      background: linear-gradient(135deg, rgba(39,174,96,0.08), rgba(46,204,113,0.04));
+    }
+    .pillar-card h4 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--ink);
+    }
+    .pillar-card p {
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--ink-muted);
+    }
+    .pillar-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 24px;
+    }
+    .pillar-tags span {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .sensor .pillar-tags span {
+      background: rgba(224,10,17,0.06);
+      color: var(--brand);
+    }
+    .vision .pillar-tags span {
+      background: rgba(67,97,238,0.06);
+      color: #4361ee;
+    }
+    .control .pillar-tags span {
+      background: rgba(39,174,96,0.06);
+      color: #27ae60;
+    }
+
+    .pillars-bridge {
+      text-align: center;
+      padding: 48px 0 0;
+    }
+    .pillars-bridge .bridge-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+    .bridge-line hr {
+      width: 60px;
+      border: none;
+      height: 2px;
+      background: var(--line);
+    }
+    .bridge-line .bridge-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 20px;
+      box-shadow: 0 4px 20px rgba(224,10,17,0.3);
+    }
+    .pillars-bridge p {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .pillars-bridge .sub {
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--ink-muted);
+      margin-top: 8px;
+    }
+
+    @media (max-width: 1024px) {
+      .pillars-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .pillar-card { padding: 36px 24px 32px; }
+      .pillar-card h4 { font-size: 20px; }
+      .pillar-card p { font-size: 15px; }
+      .pillars-bridge p { font-size: 17px; }
+    }
+
+    /* ─────────────── Application Areas ─────────────── */
+    .areas-section {
+      padding: 80px 0;
+      background: var(--bg-subtle);
+    }
+    .areas-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-top: 12px;
+    }
+    .area-card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 40px 28px 36px;
+      border: 1px solid var(--line);
+      transition: all var(--transition);
+      text-align: center;
+      overflow: hidden;
+    }
+    .area-card img {
+      width: 100%;
+      height: 180px;
+      display: block;
+      margin: 0 auto 18px;
+      border-radius: 14px;
+      object-fit: contain;
+      background: linear-gradient(135deg, #f8f9fb, #eef3ff);
+      border: 1px solid #edf0f5;
+    }
+    .area-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-card-hover);
+      border-color: var(--brand);
+    }
+    .area-icon {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 20px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      background: linear-gradient(135deg, rgba(224,10,17,0.06), rgba(250,190,0,0.06));
+    }
+    .area-card h4 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--ink);
+    }
+    .area-card p {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--ink-muted);
+    }
+    @media (max-width: 1023px) {
+      .areas-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 650px) {
+      body {
+        background: linear-gradient(180deg, #f8f9fb 0%, #ffffff 100%);
+      }
+      .container {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+      .areas-grid { grid-template-columns: 1fr; }
+      .areas-section { padding: 60px 0; }
+      .area-card,
+      .pillar-card,
+      .tech-card,
+      .diff-item {
+        border-radius: 18px;
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.04);
+      }
+      .area-card {
+        padding: 22px 18px 24px;
+      }
+      .area-card img {
+        height: 160px;
+        margin-bottom: 14px;
+      }
+      .section-title {
+        margin-bottom: 18px;
+      }
+      .section-title .bar {
+        height: 14px;
+      }
+      .section-title h3 {
+        font-size: 22px;
+      }
+      .pillars-section,
+      .process-section,
+      .tech-section,
+      .diff-section {
+        padding-top: 60px;
+        padding-bottom: 60px;
+      }
+      .tech-card {
+        padding: 18px 10px;
+      }
+      .tech-card span {
+        font-size: 13px;
+      }
+    }
+
+    /* ─────────────── Tech Stack ─────────────── */
+    .tech-section {
+      padding: 80px 0;
+    }
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .tech-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 24px 12px;
+      text-align: center;
+      transition: all var(--transition);
+      cursor: default;
+    }
+    .tech-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--brand);
+      box-shadow: var(--shadow-card);
+    }
+    .tech-card .tech-icon {
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+    }
+    .tech-card .tech-icon svg {
+      width: 42px;
+      height: 42px;
+    }
+    .tech-card span {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .tech-card .tech-desc {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--ink-muted);
+      margin-top: -4px;
+    }
+    @media (max-width: 1023px) {
+      .tech-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    @media (max-width: 650px) {
+      .tech-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    /* ─────────────── Service Process ─────────────── */
+    .process-section {
+      padding: 80px 0;
+      background: var(--bg-subtle);
+    }
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      margin-top: 48px;
+      position: relative;
+    }
+    .process-step {
+      text-align: center;
+      position: relative;
+      padding: 0 16px;
+    }
+    .process-step::after {
+      content: '';
+      position: absolute;
+      top: 36px;
+      right: -2px;
+      width: 24px;
+      height: 2px;
+      background: var(--line);
+    }
+    .process-step:last-child::after { display: none; }
+
+    .step-number {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      color: #fff;
+      position: relative;
+      z-index: 1;
+      transition: transform var(--transition);
+    }
+    .process-step:hover .step-number {
+      transform: scale(1.1);
+    }
+    .step-1 .step-number { background: linear-gradient(135deg, #E00A11, #ff4757); }
+    .step-2 .step-number { background: linear-gradient(135deg, #ff6348, #ff9f43); }
+    .step-3 .step-number { background: linear-gradient(135deg, #FABE00, #f0932b); }
+    .step-4 .step-number { background: linear-gradient(135deg, #2ecc71, #27ae60); }
+
+    .step-icon {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+    .process-step h4 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .process-step p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+    }
+
+    /* ─────────────── Differentiation ─────────────── */
+    .diff-section {
+      padding: 80px 0;
+    }
+    .diff-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 32px;
+    }
+    .diff-item {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 32px;
+      transition: all var(--transition);
+      border-left: 4px solid var(--brand);
+    }
+    .diff-item:hover {
+      box-shadow: var(--shadow-card);
+      transform: translateY(-2px);
+    }
+    .diff-item h4 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+    .diff-item p {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--ink-muted);
+    }
+
+    @media (max-width: 768px) {
+      .diff-list { grid-template-columns: 1fr; }
+      .process-steps { grid-template-columns: 1fr 1fr; gap: 40px 0; }
+      .process-step:nth-child(2)::after { display: none; }
+      .process-step::after {
+        top: 36px;
+        right: -2px;
+      }
+      .diff-item {
+        padding: 24px 20px;
+      }
+      .diff-item h4 {
+        font-size: 18px;
+      }
+      .diff-item p {
+        font-size: 14px;
+      }
+    }
+    @media (max-width: 480px) {
+      .process-steps { grid-template-columns: 1fr; gap: 40px; }
+      .process-step::after { display: none; }
+      .cta-section {
+        padding: 72px 0;
+      }
+      .cta-section h2 {
+        font-size: 28px;
+      }
+      .cta-section p {
+        font-size: 15px;
+        margin-bottom: 28px;
+      }
+      .site-footer {
+        padding: 26px 0;
+      }
+    }
+
+    /* ─────────────── CTA Section ─────────────── */
+    .cta-section {
+      background: linear-gradient(135deg, #1a1a1a 0%, #2d2d3f 50%, #1a1a2e 100%);
+      background-image: url('cta-bg.jpg');
+      background-size: cover;
+      background-position: center;
+      background-blend-mode: overlay;
+      padding: 100px 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 50% 80% at 20% 50%, rgba(224,10,17,0.1) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 80% at 80% 50%, rgba(250,190,0,0.06) 0%, transparent 70%);
+    }
+    .cta-section .cta-content {
+      position: relative;
+      z-index: 1;
+    }
+    .cta-section h2 {
+      font-size: 36px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+    .cta-section p {
+      font-size: 18px;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 40px;
+    }
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 18px 48px;
+      background: var(--brand);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 600;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      transition: all var(--transition);
+      text-decoration: none;
+    }
+    .cta-btn:hover {
+      background: var(--brand-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(224,10,17,0.4);
+    }
+    .cta-btn svg {
+      width: 20px; height: 20px;
+      transition: transform var(--transition);
+    }
+    .cta-btn:hover svg {
+      transform: translateX(4px);
+    }
+    @media (max-width: 650px) {
+      .cta-section { padding: 60px 0; }
+      .cta-section h2 { font-size: 24px; }
+      .cta-section p { font-size: 15px; }
+      .cta-btn { padding: 14px 36px; font-size: 16px; }
+    }
+
+    /* ─────────────── Footer ─────────────── */
+    .site-footer {
+      background: #000;
+      color: #fff;
+      padding: 40px 0;
+    }
+    .footer-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 var(--px);
+      position: relative;
+    }
+    .footer-content { position: relative; }
+    .footer-logo {
+      width: 120px;
+      margin-bottom: 24px;
+    }
+    .footer-logo svg { width: 100%; height: auto; }
+    .footer-logo p {
+      margin-top: 8px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.7);
+    }
+    .footer-info h5 {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 24px;
+      margin-right: 7px;
+      vertical-align: top;
+    }
+    .footer-info p {
+      display: inline;
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 24px;
+      color: rgba(255,255,255,0.85);
+    }
+    .footer-copyright {
+      margin-top: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .footer-copyright p {
+      font-size: 12px;
+      color: rgba(255,255,255,0.6);
+    }
+    @media (min-width: 768px) {
+      .footer-logo {
+        position: absolute;
+        top: 20px;
+        right: 0;
+        width: 158px;
+        margin-bottom: 0;
+      }
+      .footer-info { padding-right: 200px; }
+      .site-footer { padding: 50px 0; }
+    }
+
+    /* ─────────────── Section Images ─────────────── */
+    .section-image {
+      width: 100%;
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 40px;
+    }
+    .section-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+      border-radius: var(--radius);
+    }
+    .section-image.hero-banner {
+      margin-bottom: 0;
+      border-radius: 0;
+    }
+    .section-image.hero-banner img {
+      border-radius: 0;
+      height: auto;
+      /* 큰 화면에서 너무 세로로 길어지는 것을 방지하되 잘림 최소화 */
+      max-height: 600px;
+    }
+
+    .pillar-img {
+      width: calc(100% + 72px);
+      margin: -48px -36px 24px;
+      aspect-ratio: 16 / 9;
+      border-radius: 8px 8px 0 0;
+      overflow: hidden;
+    }
+    .pillar-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+    @media (max-width: 768px) {
+      .pillar-img {
+        width: calc(100% + 48px);
+        margin: -36px -24px 20px;
+      }
+    }
+
+    .process-banner {
+      margin-bottom: 32px;
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .process-banner img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      border-radius: var(--radius);
+    }
+
+    /* ─────────────── Misc animations ─────────────── */
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(224,10,17,0.3); }
+      50% { box-shadow: 0 0 0 12px rgba(224,10,17,0); }
+    }
+    .bridge-icon { animation: pulse-glow 2.5s ease-in-out infinite; }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════ HEADER ═══════════ -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="logo" aria-label="온프라 홈">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 151.381 41.733" aria-hidden="true">
+          <g transform="translate(0 -0.006)">
+            <path d="M450.123.64A20.684,20.684,0,0,0,429.44,21.323q0,.557.031,1.107V21.323h0V22.43a20.688,20.688,0,0,0,12.112,17.73h0A20.6,20.6,0,0,0,449.98,42h.292a20.6,20.6,0,0,0,8.466-1.875v.9a.973.973,0,0,0,.973.973h10.126a.973.973,0,0,0,.973-.973V21.323A20.684,20.684,0,0,0,450.128.64Zm8.612,20.686h0a8.584,8.584,0,0,1-8.584,8.579,8.48,8.48,0,0,1-8.571-8.123h0c-.008-.151-.013-.3-.013-.453h0v-.005a8.584,8.584,0,0,1,8.561-8.587,8.6,8.6,0,0,1,8.607,8.587v.005Z" transform="translate(-319.43 -0.472)" fill="currentColor"/>
+            <path d="M346.82,20.662V40.407a.935.935,0,0,0,.935.935h10.2a.935.935,0,0,0,.935-.935V20.662h0v-.005a8.586,8.586,0,0,1,7.711-8.541h0a.952.952,0,0,0,.853-.945V.942a.937.937,0,0,0-.984-.935,20.684,20.684,0,0,0-19.651,20.658Z" transform="translate(-257.975 0)" fill="currentColor"/>
+            <path d="M273.051,12.119a.952.952,0,0,0,.853-.945V.942a.939.939,0,0,0-.984-.935A20.684,20.684,0,0,0,253.27,20.664V40.41a.935.935,0,0,0,.935.935h10.2a.935.935,0,0,0,.935-.935V30.322h7.613a.95.95,0,0,0,.95-.95V19.161a.95.95,0,0,0-.95-.95h-7.244a8.582,8.582,0,0,1,7.342-6.092Z" transform="translate(-188.39 0)" fill="currentColor"/>
+            <path d="M20.686.35A20.684,20.684,0,1,0,41.369,21.036,20.685,20.685,0,0,0,20.686.35Zm0,29.3a8.61,8.61,0,1,1,8.61-8.61A8.611,8.611,0,0,1,20.686,29.646Z" transform="translate(0 -0.256)" fill="#fabe00"/>
+            <path d="M143.851,4.085A6.851,6.851,0,0,0,134.7,7.275l-5.459,11.3L125.317,6.97a6.84,6.84,0,0,0-12-1.865,6.883,6.883,0,0,0-.876,1.342l-12.6,26.086a6.849,6.849,0,0,0,3.189,9.148h0a6.851,6.851,0,0,0,9.148-3.189l5.492-11.371,3.95,11.679a6.844,6.844,0,0,0,12.652.779c.049-.092.115-.169.161-.261l12.6-26.086a6.851,6.851,0,0,0-3.189-9.148Z" transform="translate(-73.758 -1.717)" fill="#ed9600"/>
+          </g>
+        </svg>
+      </a>
+      <nav>
+        <ul class="gnb">
+          <li><a href="#about">About</a></li>
+          <li><a href="#solution" style="color:var(--brand)">Solution</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="sub-hero">
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="container">
+        <div class="hero-content reveal">
+          <div class="hero-copy">
+            <div class="category">ONFRA</div>
+            <h2>현장의 데이터를 읽고,<br>이상을 예측하고,<br>자동으로 대응합니다.</h2>
+            <p class="desc">
+              Onfra는 센서, AI, 제어 기술을 연결해 산업 현장의 안전성과 효율성을 높이는 스마트 솔루션 기업입니다.
+            </p>
+            <div class="hero-badges">
+              <span>Sensor Intelligence</span>
+              <span>AI Vision</span>
+              <span>Control Automation</span>
+            </div>
+            <div class="hero-actions">
+              <a href="#contact" class="cta-btn">문의하기</a>
+              <a href="#solution" class="cta-btn" style="background: rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.2);">솔루션 보기</a>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="hero-diagram" aria-label="Onfra 솔루션 흐름도">
+              <div class="hero-float top"><span class="dot"></span> 24/7 Monitoring</div>
+              <div class="hero-float bottom"><span class="dot"></span> Live Control</div>
+              <img src="1.png" alt="Onfra 산업 AI·IoT 솔루션 흐름도" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="container" style="padding-top:80px; padding-bottom:40px;">
+      <div class="page-header reveal" style="padding:0;">
+        <div class="category">ABOUT</div>
+        <h2>AI·IoT·ICT를 연결하는 산업 솔루션</h2>
+        <p class="desc">
+          Onfra는 문제를 정의하고, 데이터를 수집하며, AI를 적용하고, 실제 설비를 제어하는 과정까지 하나의 체계로 구성합니다.<br>
+          단순한 기술 공급이 아니라 고객 현장의 문제를 해결하는 <strong>실행형 솔루션</strong>을 제공합니다.
+        </p>
+      </div>
+      <div class="info-visual reveal">
+        <img src="2.png" alt="센서, AI 분석, 제어까지 이어지는 흐름도" />
+      </div>
+    </section>
+
+    <section id="solution" class="pillars-section">
+      <div class="container">
+        <div class="section-title reveal">
+          <span class="bar"></span>
+          <h3>핵심 솔루션</h3>
+        </div>
+
+        <div class="pillars-grid three-pillars-grid">
+          <div class="pillar-card sensor reveal">
+            <div class="pillar-icon">
+              <svg viewBox="0 0 64 64" width="42" height="42" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="24" width="48" height="20" rx="4" stroke="#E00A11" stroke-width="2.5"/>
+                <circle cx="20" cy="34" r="4" fill="#E00A11" opacity="0.2"/>
+                <circle cx="32" cy="34" r="4" fill="#E00A11" opacity="0.4"/>
+                <circle cx="44" cy="34" r="4" fill="#E00A11" opacity="0.6"/>
+                <path d="M16 24V16M32 24V12M48 24V16" stroke="#E00A11" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <img src="3.png" alt="센서 기반 예지보전 그래프" class="mini-graph" />
+            <h4>센서 기반 예지보전</h4>
+            <p>
+              진동, 온도, 압력, 유량 등 현장 데이터를 실시간으로 수집하고 이상 패턴을 찾아냅니다. 고장 직전의 징후를 미리 감지해 생산 중단을 줄입니다.
+            </p>
+            <div class="pillar-tags">
+              <span>설비 진단</span>
+              <span>예지보전</span>
+              <span>실시간 모니터링</span>
+            </div>
+          </div>
+
+          <div class="pillar-card vision reveal reveal-delay-1">
+            <div class="pillar-icon">
+              <svg viewBox="0 0 64 64" width="42" height="42" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="14" width="48" height="32" rx="4" stroke="#4361ee" stroke-width="2.5"/>
+                <circle cx="32" cy="30" r="8" stroke="#4361ee" stroke-width="2" fill="none"/>
+                <circle cx="32" cy="30" r="3" fill="#4361ee" opacity="0.4"/>
+              </svg>
+            </div>
+            <img src="4.png" alt="AI 비전 검사 예시" class="mini-graph" />
+            <h4>AI 비전 검사</h4>
+            <p>
+              CCTV와 카메라 영상을 기반으로 객체 인식, 위험 행동 탐지, 이상 상태 판별을 수행해 안전성과 품질을 동시에 개선합니다.
+            </p>
+            <div class="pillar-tags">
+              <span>영상 분석</span>
+              <span>안전감시</span>
+              <span>품질검사</span>
+            </div>
+          </div>
+
+          <div class="pillar-card control reveal reveal-delay-2">
+            <div class="pillar-icon">
+              <svg viewBox="0 0 64 64" width="42" height="42" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="12" y="12" width="40" height="40" rx="4" stroke="#27ae60" stroke-width="2.5"/>
+                <path d="M12 24h40M12 40h40M24 12v40M40 12v40" stroke="#27ae60" stroke-width="1" opacity="0.3"/>
+                <circle cx="32" cy="32" r="8" fill="#27ae60" opacity="0.2" stroke="#27ae60" stroke-width="2"/>
+              </svg>
+            </div>
+            <img src="5.png" alt="AI 제어 루프 예시" class="mini-graph" />
+            <h4>자동 제어 시스템</h4>
+            <p>
+              예측된 이상 상황을 실제 제어 로직으로 연결해 자동 대응을 실행합니다. 설비 경보, 안전 모드 전환, 제어 명령까지 연동됩니다.
+            </p>
+            <div class="pillar-tags">
+              <span>PLC</span>
+              <span>제어 로직</span>
+              <span>자동 대응</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="areas-section">
+      <div class="container">
+        <div class="section-title reveal">
+          <span class="bar"></span>
+          <h3>적용 분야</h3>
+        </div>
+        <div class="areas-grid">
+          <div class="area-card reveal">
+            <img src="6.png" alt="설비 예지보전" />
+            <h4>설비 예지보전</h4>
+            <p>공장 설비의 이상 징후를 감지하고 고장 가능성을 사전에 예측합니다.</p>
+          </div>
+          <div class="area-card reveal reveal-delay-1">
+            <img src="7.png" alt="산업 안전" />
+            <h4>산업 안전</h4>
+            <p>위험 구역, 보안 장비, 안전모착용 여부를 실시간으로 확인합니다.</p>
+          </div>
+          <div class="area-card reveal reveal-delay-2">
+            <img src="8.png" alt="데이터 기반 운영" />
+            <h4>데이터 기반 운영</h4>
+            <p>현장 데이터를 분석해 생산성과 품질을 개선하는 의사결정을 지원합니다.</p>
+          </div>
+          <div class="area-card reveal reveal-delay-3">
+            <img src="9.png" alt="에너지 환경" />
+            <h4>에너지 · 환경</h4>
+            <p>에너지 사용량과 환경 데이터를 수집해 효율적인 운영을 돕습니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" class="process-section">
+      <div class="container">
+        <div class="section-title reveal">
+          <span class="bar"></span>
+          <h3>진행 방식</h3>
+        </div>
+        <div class="process-steps">
+          <div class="process-step step-1 reveal">
+            <div class="step-number">01</div>
+            <h4>문제 정의</h4>
+            <p>현장 요구사항을 파악하고 개선 포인트를 정리합니다.</p>
+          </div>
+          <div class="process-step step-2 reveal reveal-delay-1">
+            <div class="step-number">02</div>
+            <h4>데이터 수집</h4>
+            <p>센서, 영상, 운영 데이터를 수집해 현실적인 분석 기준을 마련합니다.</p>
+          </div>
+          <div class="process-step step-3 reveal reveal-delay-2">
+            <div class="step-number">03</div>
+            <h4>AI 적용</h4>
+            <p>현장 상황에 맞는 모델을 설계하고 검증을 통해 적용 가능성을 확인합니다.</p>
+          </div>
+          <div class="process-step step-4 reveal reveal-delay-3">
+            <div class="step-number">04</div>
+            <h4>운영 연동</h4>
+            <p>제어 시스템과 연결해 실제 현장에서 지속적으로 활용합니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section" id="contact">
+      <div class="container">
+        <div class="cta-content reveal">
+          <h2>현장의 데이터를 더 똑똑하게 관리하세요.</h2>
+          <p>Onfra는 고객의 현장 문제를 이해하고, 기술을 실제 운영으로 연결하는 파트너입니다.</p>
+          <a href="mailto:contact@onfra.biz" class="cta-btn">
+            문의하기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═══════════ FOOTER ═══════════ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-content">
+        <div class="footer-logo">
+          <span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">ONFRA</span>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 151.381 41.733" aria-hidden="true">
+            <g transform="translate(0 -0.006)">
+              <path d="M450.123.64A20.684,20.684,0,0,0,429.44,21.323q0,.557.031,1.107V21.323h0V22.43a20.688,20.688,0,0,0,12.112,17.73h0A20.6,20.6,0,0,0,449.98,42h.292a20.6,20.6,0,0,0,8.466-1.875v.9a.973.973,0,0,0,.973.973h10.126a.973.973,0,0,0,.973-.973V21.323A20.684,20.684,0,0,0,450.128.64Zm8.612,20.686h0a8.584,8.584,0,0,1-8.584,8.579,8.48,8.48,0,0,1-8.571-8.123h0c-.008-.151-.013-.3-.013-.453h0v-.005a8.584,8.584,0,0,1,8.561-8.587,8.6,8.6,0,0,1,8.607,8.587v.005Z" transform="translate(-319.43 -0.472)" fill="currentColor"/>
+              <path d="M346.82,20.662V40.407a.935.935,0,0,0,.935.935h10.2a.935.935,0,0,0,.935-.935V20.662h0v-.005a8.586,8.586,0,0,1,7.711-8.541h0a.952.952,0,0,0,.853-.945V.942a.937.937,0,0,0-.984-.935,20.684,20.684,0,0,0-19.651,20.658Z" transform="translate(-257.975 0)" fill="currentColor"/>
+              <path d="M273.051,12.119a.952.952,0,0,0,.853-.945V.942a.939.939,0,0,0-.984-.935A20.684,20.684,0,0,0,253.27,20.664V40.41a.935.935,0,0,0,.935.935h10.2a.935.935,0,0,0,.935-.935V30.322h7.613a.95.95,0,0,0,.95-.95V19.161a.95.95,0,0,0-.95-.95h-7.244a8.582,8.582,0,0,1,7.342-6.092Z" transform="translate(-188.39 0)" fill="currentColor"/>
+              <path d="M20.686.35A20.684,20.684,0,1,0,41.369,21.036,20.685,20.685,0,0,0,20.686.35Zm0,29.3a8.61,8.61,0,1,1,8.61-8.61A8.611,8.611,0,0,1,20.686,29.646Z" transform="translate(0 -0.256)" fill="#fabe00"/>
+              <path d="M143.851,4.085A6.851,6.851,0,0,0,134.7,7.275l-5.459,11.3L125.317,6.97a6.84,6.84,0,0,0-12-1.865,6.883,6.883,0,0,0-.876,1.342l-12.6,26.086a6.849,6.849,0,0,0,3.189,9.148h0a6.851,6.851,0,0,0,9.148-3.189l5.492-11.371,3.95,11.679a6.844,6.844,0,0,0,12.652.779c.049-.092.115-.169.161-.261l12.6-26.086a6.851,6.851,0,0,0-3.189-9.148Z" transform="translate(-73.758 -1.717)" fill="#ed9600"/>
+            </g>
+          </svg>
+          <p>주식회사 온프라</p>
+        </div>
+        <div class="footer-info">
+          <div>
+            <h5>Company</h5>
+            <p>(주)온프라 ㅣ 사업자등록번호 : 860-81-03562</p>
+            <br />
+            <p>TEL : 1551-8862 ㅣ FAX : 070-7966-0028 ㅣ 주소 : 충청남도 아산시 신창면 순천향로22, 306(순천향대학교 앙뜨레프레너관)</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-copyright">
+        <p>COPYRIGHTⓒ (주)온프라 All rights reserved</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════ SCROLL REVEAL SCRIPT ═══════════ -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var reveals = document.querySelectorAll('.reveal');
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.15,
+        rootMargin: '0px 0px -40px 0px'
+      });
+      reveals.forEach(function (el) {
+        observer.observe(el);
+      });
+    });
+  </script>
+
+</body>
+</html>
